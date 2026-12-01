@@ -1,638 +1,308 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Halo Warsztat</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halo Warsztat – asystent AI dla warsztatów samochodowych</title>
+<meta name="description" content="Halo Warsztat to asystent AI, który odbiera nieodebrane telefony w Twoim warsztacie, zbiera zgłoszenie i wysyła Ci je SMS-em.">
 <style>
-/* Layout: warsztatowy szyld. Prosty, jednokolumnowy układ, duże litery, żółty i czarny, ilustracje samochodów. */
 :root{
-  --bg:#FFFFFF; --alt:#F2F3F4; --surface:#FFFFFF; --ink:#1A1A1A; --muted:#575B5F; --line:#DADDE0;
-  --yellow:#FFC20E; --on-yellow:#1A1A1A; --cal:#1A73E8;
-  --wall:#E3E6E8; --door:#C3C8CC; --road:#2B2B2B; --glass:#BFD7E6;
-  --foot-bg:#1A1A1A; --foot-ink:#F2F2F2; --foot-muted:#A9A9A9;
-  --f-head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  color-scheme:light;
+  --navy:#0e2036; --navy-2:#173152; --accent:#4aa3ff; --accent-ink:#0b63c4;
+  --bg:#ffffff; --bg-alt:#f3f6fa; --text:#14202e; --muted:#566678; --line:#dde4ec; --card:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#161616; --alt:#1D1D1D; --surface:#242424; --ink:#F2F2F2; --muted:#ABABAB; --line:#383838;
-  --cal:#8AB4F8; --wall:#2C2F31; --door:#4A4F53; --road:#0E0E0E; --glass:#3C5566; --foot-bg:#0B0B0B; color-scheme:dark}}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1626; --bg-alt:#0f1d31; --text:#e7eef7; --muted:#9bb0c7; --line:#213650; --card:#122339; --accent-ink:#6db6ff;
+  }
+}
 :root[data-theme="dark"]{
-  --bg:#161616; --alt:#1D1D1D; --surface:#242424; --ink:#F2F2F2; --muted:#ABABAB; --line:#383838;
-  --cal:#8AB4F8; --wall:#2C2F31; --door:#4A4F53; --road:#0E0E0E; --glass:#3C5566; --foot-bg:#0B0B0B; color-scheme:dark}
+  --bg:#0a1626; --bg-alt:#0f1d31; --text:#e7eef7; --muted:#9bb0c7; --line:#213650; --card:#122339; --accent-ink:#6db6ff;
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:750}
+p{margin:0 0 1em}
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
-h1,h2{text-transform:uppercase;font-weight:800;line-height:.98;letter-spacing:.005em}
-h2{font-size:clamp(38px,5.4vw,64px)}
-h3{font-weight:700;font-size:30px;line-height:1.05}
-p{margin:0}
-mark{background:var(--yellow);color:var(--on-yellow);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+/* nav + hero */
+.top{background:repeating-radial-gradient(circle at 80% 58%,transparent 0 46px,rgba(74,163,255,.09) 47px 48px),var(--navy);color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding:22px 0}
+.brand{font-weight:800;letter-spacing:.06em;text-decoration:none;font-size:18px}
+.brand span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:6px 26px;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:#c3d3e6;font-size:15px;padding:4px 0;border-bottom:2px solid transparent}
+nav ul a:hover{color:#fff;border-bottom-color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 0 96px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);max-width:17ch}
+.hero p.lead{color:#c3d3e6;font-size:19px;max-width:52ch;margin-top:26px}
+.hero p.note{color:#fff;font-weight:600;max-width:52ch;margin:0}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:10px;border:3px solid transparent;
-  font:700 19px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.btn-yellow{background:var(--yellow);color:var(--on-yellow)}
-.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-dark{background:#1A1A1A;color:var(--yellow)}
-
-/* header */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 30px/1 var(--f-head);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
-.logo i{width:44px;height:44px;border-radius:10px;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;flex:none}
-.top .btn{min-height:48px;padding:0 22px;font-size:17px}
-
-/* hero */
-.hero{padding-block:clamp(24px,5vw,56px) 24px}
-.hero h1{font-size:clamp(46px,8.4vw,112px);max-width:12ch}
-.hero .lead{font-size:clamp(20px,2.2vw,25px);max-width:34em;margin-top:28px}
-.hero .free{font-weight:700;font-size:clamp(20px,2.2vw,24px);margin-top:20px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.me{display:flex;align-items:center;gap:16px;margin-top:32px}
-.avatar{flex:none;width:72px;height:72px;border-radius:50%;background:#1A1A1A;color:var(--yellow);display:grid;place-items:center;
-  font:800 28px/1 var(--f-head);border:4px solid var(--bg);box-shadow:0 0 0 3px var(--yellow);overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.me p{font-size:17px;line-height:1.4;color:var(--muted)}
-.me strong{display:block;color:var(--ink);font:700 24px/1.1 var(--f-head)}
-
-.scene{margin-top:40px;background:var(--alt);border-radius:28px;overflow:hidden}
-.scene>svg{display:block;width:100%;height:auto}
-.sign{font:800 40px var(--f-head);letter-spacing:2px}
-.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-in-out infinite}
-@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}}
-.rip{animation:rip 1.6s ease-out infinite;opacity:0}
-.rip.b{animation-delay:.25s}
-@keyframes rip{0%{opacity:0}25%{opacity:1}80%,100%{opacity:0}}
-.bob{animation:bob 1.1s ease-in-out infinite}
-.scene>svg>svg:nth-of-type(2) .bob{animation-delay:-.5s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
+/* call flow */
+.flow{background:var(--navy-2);border-radius:18px;padding:28px 26px;list-style:none;margin:0;position:relative}
+.flow li{display:grid;grid-template-columns:40px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:19px;top:40px;bottom:2px;width:2px;background:#33527a}
+.flow li:last-child::before{display:none}
+.ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0e2036;border:2px solid #33527a;color:#fff}
+.ic svg{width:19px;height:19px}
+.flow li.on .ic{background:var(--accent);border-color:var(--accent);color:#06203d}
+.flow b{display:block;color:#fff;font-size:16px;line-height:40px;font-weight:650}
+.flow small{display:block;color:#a9bdd4;font-size:14px;line-height:1.45;margin-top:-6px}
+.sms{margin-top:10px;background:#f2f6fb;color:#14202e;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;line-height:1.5}
+.sms em{display:block;font-style:normal;color:#5b6b7e;font-size:12px;margin-bottom:4px}
 
 /* sections */
-section{padding-block:clamp(64px,9vw,112px)}
-.alt{background:var(--alt)}
-.head{margin-bottom:44px;display:grid;gap:18px;max-width:780px}
-.head p{font-size:clamp(20px,2.1vw,23px);color:var(--muted);max-width:34em}
+section{padding:92px 0}
+section.alt{background:var(--bg-alt)}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(28px,3.8vw,40px)}
+.sec-head p{color:var(--muted);margin:18px 0 0}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;position:relative}
+.steps li::before{content:counter(s);position:absolute;right:24px;top:24px;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);color:var(--muted);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps h3,.benefits h3{font-size:19px;margin-bottom:8px;letter-spacing:-.01em}
+.steps p,.benefits p{color:var(--muted);margin:0}
+.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.benefits div{padding:28px 0;border-top:2px solid var(--line)}
 
-/* problem */
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.box{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:30px;min-width:0}
-.box.good{border-color:var(--yellow)}
-.box .tag{display:inline-block;font:700 15px/1 var(--f-body);padding:8px 12px;border-radius:8px;background:var(--alt);margin-bottom:16px}
-.box.good .tag{background:var(--yellow);color:var(--on-yellow)}
-.box h3{margin-bottom:12px}
-.box p{color:var(--muted)}
-.box .res{display:flex;gap:12px;align-items:center;margin-top:22px;font-weight:600;font-size:17px;line-height:1.3}
-.box .res svg{flex:none}
-.pull{margin-top:48px;font:800 clamp(34px,5vw,60px)/1 var(--f-head);text-transform:uppercase}
+.honest{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.honest h2{font-size:clamp(28px,3.8vw,40px)}
+.honest .txt p{font-size:18px}
+.honest .txt p:first-child{font-weight:650;font-size:20px}
+.honest .txt p:last-child{color:var(--muted);margin:0}
 
-.road{position:relative;height:96px;margin-top:56px;overflow:hidden}
-.road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--road);
-  background-image:repeating-linear-gradient(90deg,var(--yellow) 0 36px,transparent 36px 72px);background-size:100% 3px;background-repeat:no-repeat;background-position:0 6px}
-.track{position:absolute;left:0;bottom:12px;display:flex;gap:70px;width:max-content;animation:drive 46s linear infinite}
-.track .car{width:190px;flex:none}
-@keyframes drive{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.spin{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.price-main{background:var(--navy);color:#fff;border-radius:18px;padding:38px 34px}
+.price-main .sum{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.price-main .sum small{display:block;font-size:17px;font-weight:500;color:#a9bdd4;letter-spacing:0;margin-top:10px}
+.price-main p{color:#c3d3e6;margin:24px 0 0}
+.terms{display:grid;gap:0}
+.terms div{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.terms div:last-child{border:0;margin:0;padding:0}
+.terms h3{font-size:18px;margin-bottom:6px;letter-spacing:-.01em}
+.terms p{margin:0;color:var(--muted)}
 
-/* steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.steps li{background:var(--surface);border-radius:20px;padding:30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;border:2px solid var(--line)}
-.num{width:60px;height:60px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;font:800 34px/1 var(--f-head)}
-.steps h3{margin:4px 0 10px}
-.steps p{color:var(--muted);font-size:18px}
-
-/* demo */
-.demo-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
-.player{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:26px}
-.pbar{display:flex;align-items:center;gap:18px}
-.play{flex:none;width:76px;height:76px;border-radius:50%;border:0;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
-.play:hover{transform:scale(1.07)}
-.pbar b{display:block;font:800 30px/1 var(--f-head);text-transform:uppercase}
-.pbar span{color:var(--muted);font-size:17px}
-.wave{display:flex;align-items:center;gap:4px;height:56px;margin-top:22px}
-.wave span{flex:1;min-width:2px;max-width:7px;background:var(--ink);border-radius:4px;height:var(--h);opacity:.85}
-.wave.on span{background:var(--yellow);animation:bar 1s ease-in-out infinite;animation-delay:calc(var(--i)*-.07s)}
-@keyframes bar{50%{transform:scaleY(.3)}}
-.notes{display:grid;gap:14px;margin-top:22px;color:var(--muted);font-size:17px}
-.notes p{padding-left:16px;border-left:4px solid var(--yellow)}
-.chat{display:grid;gap:12px}
-.b{max-width:90%;padding:12px 18px;border-radius:18px;font-size:18px;line-height:1.45;transition:opacity .3s,transform .3s}
-.b small{display:block;font:700 13px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;opacity:.7}
-.b.ai{background:var(--yellow);color:var(--on-yellow);border-bottom-left-radius:4px}
-.b.cl{background:var(--surface);border:2px solid var(--line);justify-self:end;border-bottom-right-radius:4px}
-.chat.run .b{opacity:.2;transform:translateY(6px)}
-.chat.run .b.show{opacity:1;transform:none}
-.cal{margin-top:20px;background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.cal.pop{transform:scale(1.02);box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.cal-h{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;background:var(--alt);font:700 15px/1.2 var(--f-body)}
-.cal-h span{color:var(--cal)}
-.cal-b{display:flex;gap:14px;padding:18px}
-.cal-b i{flex:none;width:6px;border-radius:3px;background:var(--cal)}
-.cal-b strong{display:block;font:700 26px/1.1 var(--f-head)}
-.cal-b p{font-size:17px;line-height:1.4;margin-top:6px}
-.cal-b p.when{color:var(--muted)}
-.sample{font-size:14px;color:var(--muted);padding:0 18px 14px}
-
-.audio-note{margin-top:16px;font-size:17px;line-height:1.45;padding:14px 16px;border-radius:10px;background:var(--alt);border-left:6px solid #D9482B;color:var(--ink)}
-
-/* offer */
-.offer{background:var(--yellow);color:var(--on-yellow);border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.offer .big{font:800 clamp(110px,18vw,230px)/.8 var(--f-head)}
-.offer .big small{display:block;font:700 clamp(24px,3vw,34px)/1.1 var(--f-head);margin-top:16px;text-transform:uppercase}
-.offer .price{margin-top:24px;font-weight:600;font-size:18px;line-height:1.45}
-.offer h3{font-size:clamp(30px,3.6vw,42px);text-transform:uppercase;margin-bottom:20px}
-.ticks{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
-.ticks li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:19px;line-height:1.35}
-.ticks svg{flex:none;margin-top:3px}
-.offer>p.intro{grid-column:1/-1;font-size:clamp(19px,2vw,22px);max-width:36em;font-weight:500}
-
-/* whom */
-.whom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.whom ul{list-style:none;margin:16px 0 0;padding:0}
-.whom li{display:flex;gap:14px;padding:16px 0;border-bottom:2px solid var(--line);font-size:20px;line-height:1.4}
-.whom li:first-child{border-top:2px solid var(--line)}
-.whom li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;margin-top:1px}
-.parked{display:flex;gap:clamp(8px,2vw,28px);justify-content:center;margin-top:56px;align-items:flex-end}
-.parked .car{flex:1 1 0;min-width:0;max-width:300px}
-
-/* faq */
-details{border-bottom:2px solid var(--line)}
-details:first-of-type{border-top:2px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font:700 clamp(22px,2.4vw,28px)/1.15 var(--f-head)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;font:700 28px/1 var(--f-body);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 56px 26px 0;color:var(--muted);max-width:40em}
+/* about */
+.about{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center}
+.photo{width:260px;height:260px;border-radius:50%;background:var(--navy);color:var(--accent);display:grid;place-items:center;font-size:76px;font-weight:800;letter-spacing:-.02em;overflow:hidden;box-shadow:0 0 0 8px var(--bg-alt),0 0 0 10px var(--accent)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:24px}
+.about p{max-width:60ch}
+.about p:first-of-type{font-weight:650;font-size:19px}
 
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.contact .lead{color:var(--muted);font-size:clamp(20px,2.1vw,23px);margin-top:22px;max-width:30em}
-.contact-info{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;font-size:18px;line-height:1.5}
-.contact-info b{color:var(--ink)}
-.contact-info a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--yellow);word-break:break-word}
-.contact-info a:hover{color:var(--ink)}
-form{display:grid;gap:18px;background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:clamp(22px,3.5vw,36px)}
-label{display:grid;gap:8px;font:700 17px/1.2 var(--f-body)}
-label em{font-style:normal;font-weight:400;color:var(--muted)}
-input,textarea{font:500 20px/1.2 var(--f-body);padding:16px 18px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-width:0;font-family:var(--f-body)}
-textarea{resize:vertical;min-height:100px}
-input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px var(--yellow)}
-.note{font-size:17px;padding:14px 16px;border-radius:10px;background:var(--alt);border-left:6px solid var(--yellow)}
+.contact{background:var(--navy);color:#fff}
+.contact h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:14px}
+.contact p{color:#c3d3e6}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.cgrid a{display:block;text-decoration:none;background:var(--navy-2);border-radius:14px;padding:22px 26px;font-size:clamp(17px,2.4vw,22px);font-weight:650;overflow-wrap:anywhere}
+.cgrid a span{display:block;font-size:14px;font-weight:400;color:#a9bdd4;margin-bottom:4px}
+.cgrid a:hover{outline:2px solid var(--accent)}
 
-footer{background:var(--foot-bg);color:var(--foot-ink);padding-block:56px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
-footer .logo{color:var(--foot-ink)}
-footer p{color:var(--foot-muted);font-size:17px;margin-top:14px;max-width:26em}
-.col{font-size:17px;line-height:1.9;color:var(--foot-muted)}
-.col a{color:var(--foot-muted);text-decoration:none}
-.col a:hover{color:var(--yellow)}
-.col strong{color:var(--foot-ink)}
+.ico{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(74,163,255,.14);color:var(--accent-ink);margin-bottom:18px}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.car{display:block;width:100%;max-width:300px;margin-top:40px;fill:none;stroke:var(--accent-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.honest .txt p.r{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;font-size:17px;font-weight:400;color:var(--text);margin:0 0 22px}
+.honest .txt p.r:last-child{margin:0;color:var(--text)}
+.r .ico,.terms .ico{margin:0}
+.terms div{display:grid;grid-template-columns:52px 1fr;column-gap:18px}
+.terms .ico{grid-row:span 2}
+.price-main{position:relative;overflow:hidden}
+.price-main>*{position:relative;z-index:1}
+.price-main::after{content:"";position:absolute;right:-80px;bottom:-80px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(74,163,255,.28);box-shadow:0 0 0 30px rgba(74,163,255,.07)}
+.price-main .ico{background:rgba(74,163,255,.2);color:var(--accent)}
+.cgrid a{position:relative;padding-left:84px}
+.ci{position:absolute;left:26px;top:50%;margin-top:-16px;width:32px;height:32px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* footer */
+footer{background:#091829;color:#a9bdd4;padding:44px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:15px}
+.frow{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer b{display:block;color:#fff;letter-spacing:.06em;margin-bottom:4px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:8px 24px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.copy{border-top:1px solid #1c3250;margin-top:32px;padding-top:20px;font-size:14px}
 
-@media (max-width:900px){
-  .demo-grid,.whom,.contact,.offer{grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px){
+  .hero,.honest,.price,.about{grid-template-columns:1fr;gap:36px}
+  .hero{padding:36px 0 64px}
+  .steps,.benefits,.cgrid{grid-template-columns:1fr}
+  section{padding:68px 0}
+  .photo{width:200px;height:200px;font-size:60px}
 }
-@media (max-width:720px){
-  body{font-size:18px}
-  .two,.steps{grid-template-columns:minmax(0,1fr)}
-  .top .btn{display:none}
-  .cta .btn{flex:1 1 100%}
-  .steps li{grid-template-columns:minmax(0,1fr)}
-  details p{padding-right:0}
-  .track .car{width:150px}
+@media (max-width:480px){
+  .wrap{padding:0 20px}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.incl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.incl li{position:relative;padding-left:32px;color:#fff;font-size:16px;line-height:1.5}
+.incl li::before{content:"";position:absolute;left:8px;top:4px;width:6px;height:12px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.who{text-align:center;font-weight:700;font-size:19px}
+.who .photo{margin:0 auto 26px}
+.contact p b{color:#fff;font-size:19px}
+@media (max-width:860px){.steps.three{grid-template-columns:1fr}}
+@media (min-width:861px){.steps.three{grid-template-columns:repeat(3,1fr)}.steps.three li{padding-bottom:30px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h10M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+<symbol id="i-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M12 18h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M15 4l5 5-5 5M20 9H9a5 5 0 0 0-5 5v6"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 12h6M9 16h4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></symbol>
+<symbol id="i-cardoff" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M4 4l16 16"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+</svg>
 
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="#top" aria-label="Halo Warsztat"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6a1 1 0 0 0-1 .3l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .3-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg></i>Halo Warsztat</a>
-    <a class="btn btn-line" href="#kontakt">Umów prezentację</a>
-  </header>
-
-  <div class="hero" id="top">
-    <h1>Więcej odebranych telefonów. <mark>Mniej straconych klientów.</mark></h1>
-    <p class="lead">Asystent AI odbiera telefony, gdy mechanicy są zajęci, zbiera informacje o problemie z autem, sprawdza kalendarz i umawia klientów na diagnostykę.</p>
-    <p class="free">Przetestuj przez pierwszy miesiąc za darmo.</p>
-    <div class="cta">
-      <a class="btn btn-yellow" href="#kontakt">Umów prezentację</a>
-      <a class="btn btn-line" href="#demo">Posłuchaj demo</a>
-    </div>
-    <div class="me">
-      <div class="avatar" id="avatar" role="img" aria-label="Łukasz Depta">ŁD</div>
-      <p><strong>Łukasz Depta</strong>Sam pokażę Ci, jak asystent działa w Twoim warsztacie.</p>
-    </div>
-    <div class="scene" id="scene" role="img" aria-label="Warsztat samochodowy, z którego dzwoni telefon, a przed nim stoją dwa samochody"></div>
-  </div>
-</div>
-
-<section>
+<header class="top">
   <div class="wrap">
-    <div class="head">
-      <h2>Nie każdy telefon można odebrać podczas naprawy</h2>
-      <p>Pracujesz przy samochodzie, masz zajęte ręce, a telefon dzwoni. Nie zawsze możesz przerwać naprawę, żeby porozmawiać z kolejnym klientem.</p>
-    </div>
-    <div class="two">
-      <article class="box">
-        <span class="tag">Bez asystenta</span>
-        <h3>Klient dzwoni gdzie indziej</h3>
-        <p>Klient może spróbować dodzwonić się do innego warsztatu. Możesz stracić potencjalne zlecenie, zanim w ogóle dowiesz się, czego potrzebował.</p>
-        <div class="res"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>Nieodebrane połączenie, bez informacji o sprawie</div>
-      </article>
-      <article class="box good">
-        <span class="tag">Z asystentem</span>
-        <h3>Wiesz, w jakiej sprawie dzwonił klient</h3>
-        <p>Asystent odbiera, zbiera podstawowe informacje o aucie i usterce, sprawdza kalendarz i wpisuje termin diagnostyki. Ty pracujesz dalej.</p>
-        <div class="res"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>Odebrane, termin i opis usterki zapisane w kalendarzu</div>
-      </article>
-    </div>
-    <p class="pull">Właśnie w tym pomaga <mark>asystent AI.</mark></p>
-    <div class="road" id="road" aria-hidden="true"><div class="track" id="track"></div></div>
-  </div>
-</section>
+    <nav aria-label="Menu główne">
+      <a class="brand" href="#start">HALO <span>WARSZTAT</span></a>
+      <ul>
+        <li><a href="#jak-to-dziala">Jak to działa</a></li>
+        <li><a href="#korzysci">Korzyści</a></li>
+        <li><a href="#cena">Cena</a></li>
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
 
-<section class="alt">
+    <div class="hero" id="start">
+      <div>
+        <h1>Asystent AI, który odbiera nieodebrane telefony w Twoim warsztacie.</h1>
+        <p class="lead">Nie zawsze możesz odebrać telefon. Czasami pracujesz przy samochodzie, masz zajęte ręce albo po prostu nie możesz przerwać pracy.</p>
+        <p class="note">Halo Warsztat zajmuje się połączeniami, których nie zdążysz odebrać. Rozmawia z klientem, zbiera zgłoszenie i wysyła Ci je SMS-em.</p>
+      </div>
+
+      <ol class="flow" aria-label="Przebieg działania">
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <div><b>Klient dzwoni</b></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 13.3a16 16 0 0 1-2.6-3.4l1.3-1.3a2 2 0 0 0 .5-2.1c-.3-.9-.6-1.8-.7-2.8A2 2 0 0 0 7.2 2h-3a2 2 0 0 0-2 2.2 19.8 19.8 0 0 0 3.1 8.6M22 2 2 22"/></svg></span>
+          <div><b>Nie odbierasz</b><small>Masz ręce w silniku albo obsługujesz innego klienta.</small></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <div><b>Asystent AI rozmawia</b><small>Pyta o imię, samochód i usterkę.</small></div>
+        </li>
+        <li class="on">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+          <div>
+            <b>Otrzymujesz SMS ze zgłoszeniem</b>
+            <div class="sms"><em>Przykład zgłoszenia</em>Jan, Skoda Octavia 2014, 2.0 TDI. Stuki z przodu podczas skręcania, od tygodnia.</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="jak-to-dziala">
   <div class="wrap">
-    <div class="head"><h2>Jak działa asystent AI?</h2></div>
-    <ol class="steps">
-      <li><span class="num">1</span><div><h3>Odbiera połączenia</h3><p>Gdy klient dzwoni, asystent prowadzi z nim naturalną rozmowę, nawet gdy jesteś zajęty pracą przy samochodzie.</p></div></li>
-      <li><span class="num">2</span><div><h3>Zbiera informacje o aucie</h3><p>Pyta o model samochodu, objawy usterki i powód kontaktu, abyś wiedział, w jakiej sprawie dzwonił klient.</p></div></li>
-      <li><span class="num">3</span><div><h3>Umawia diagnostykę w kalendarzu</h3><p>Sprawdza wolne terminy w kalendarzu Google i zapisuje wizytę razem z opisem usterki. Nie zastępuje mechanika i nie obiecuje naprawy bez sprawdzenia samochodu.</p></div></li>
-      <li><span class="num">4</span><div><h3>Wspiera Twój warsztat</h3><p>Ty skupiasz się na naprawach, a asystent obsługuje połączenia, na które nie zawsze masz czas.</p></div></li>
+    <div class="sec-head"><h2>Jak to działa?</h2></div>
+    <ol class="steps three">
+      <li><span class="ico"><svg aria-hidden="true"><use href="#i-sliders"/></svg></span><h3>Przekierowanie nieodebranych połączeń</h3><p>Ustawiasz kodem na klawiaturze smartfona przekierowanie połączeń, których nie odbierzesz, w parę minut.</p></li>
+      <li><span class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Asystent rozmawia z klientem</h3><p>Asystent przedstawia się jako AI, informuje o nagrywaniu rozmowy, a następnie pyta o imię, samochód, problem i szczegóły zgłoszenia.</p></li>
+      <li><span class="ico"><svg aria-hidden="true"><use href="#i-mobile"/></svg></span><h3>Otrzymujesz SMS</h3><p>Po zakończeniu rozmowy dostajesz SMS z najważniejszymi informacjami. Wiesz, kto dzwonił i w jakiej sprawie, nawet jeśli w tym czasie pracowałeś przy samochodzie.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="demo">
+<section id="korzysci" class="alt">
   <div class="wrap">
-    <div class="head">
-      <h2>Zobacz, jak działa w praktyce</h2>
-      <p>Zamiast wierzyć nam na słowo, posłuchaj przykładowej rozmowy z asystentem.</p>
-    </div>
-    <div class="demo-grid">
-      <div>
-        <div class="player">
-          <div class="pbar">
-            <button class="play" id="play" type="button" aria-label="Odtwórz demo"><svg id="playIcon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            <div><b>Odtwórz demo</b><span>90 sekund</span></div>
-          </div>
-          <div class="wave" id="wave" aria-hidden="true"></div>
-          <p class="audio-note" id="audioNote" role="alert" hidden></p>
-        </div>
-        <div class="notes">
-          <p>W rozmowie klient zgłasza problem z samochodem, odpowiada na pytania asystenta, a asystent sprawdza kalendarz i zapisuje diagnostykę razem z opisem usterki.</p>
-          <p>Demo przedstawia przykładową rozmowę. Dostępność funkcji umawiania wizyt zależy od konfiguracji i integracji systemu.</p>
-        </div>
-      </div>
-      <div>
-        <div class="chat" id="chat" aria-label="Zapis przykładowej rozmowy">
-          <div class="b ai"><small>Asystent</small>Dzień dobry, tu asystent AI firmy. Rozmowa jest nagrywana. W czym mogę pomóc?</div>
-          <div class="b cl"><small>Klient</small>Dzień dobry, w moim oplu cały czas coś stuka i olej ciągnie.</div>
-          <div class="b ai"><small>Asystent</small>Rozumiem. Stuka i zużywa olej. Najlepiej przyjechać na diagnozę, sprawdzimy, co się dzieje. Jaki to model Opla i od kiedy to się dzieje?</div>
-          <div class="b cl"><small>Klient</small>Opel Astra, rocznik około 2000, i dzieje się tak od kilku tygodni. Nawet nie wiem czemu.</div>
-          <div class="b ai"><small>Asystent</small>Jasne. Zapisuję: Opel Astra, rocznik około 2000, stukanie i zużywanie oleju od kilku tygodni. Na kiedy chciałby Pan przyjechać?</div>
-          <div class="b cl"><small>Klient</small>Kiedy macie wolne terminy?</div>
-          <div class="b ai"><small>Asystent</small>Chwileczkę, sprawdzam kalendarz. Mamy wolne w środę 28 października po 10:00 albo w czwartek 29 października o 14:00.</div>
-          <div class="b cl"><small>Klient</small>To niech będzie czwartek, o 14:00.</div>
-          <div class="b ai"><small>Asystent</small>Jasne. Potwierdzam diagnostykę Opla Astry w czwartek, 29 października, o 14:00. Czy wszystko się zgadza?</div>
-          <div class="b cl"><small>Klient</small>Zgadza się, dziękuję bardzo.</div>
-        </div>
-        <div class="cal" id="cal">
-          <div class="cal-h">Kalendarz Google <span>Nowy wpis</span></div>
-          <div class="cal-b"><i></i><div>
-            <strong>Diagnostyka: Opel Astra, rocznik ok. 2000</strong>
-            <p class="when">Czwartek, 29 października, 14:00</p>
-            <p>Stukanie i zużywanie oleju od kilku tygodni.</p>
-          </div></div>
-          <p class="sample">Przykład. Dane z przykładowej rozmowy.</p>
-        </div>
-      </div>
+    <div class="sec-head"><h2>Co zyskujesz?</h2></div>
+    <div class="benefits">
+      <div><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Nie tracisz nieodebranych połączeń</h3><p>Klient nie zostaje bez odpowiedzi tylko dlatego, że akurat nie możesz odebrać telefonu.</p></div>
+      <div><span class="ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Oszczędzasz czas</h3><p>Nie każdy klient dzwoni, żeby umówić naprawę. Czasami chce tylko zapytać o cenę, godziny otwarcia czy zakres usług. Asystent może odpowiedzieć na podstawowe pytania, bez odrywania Cię od pracy.</p></div>
+      <div><span class="ico"><svg aria-hidden="true"><use href="#i-user"/></svg></span><h3>Wiesz, kto dzwonił i w jakiej sprawie</h3><p>Zamiast samych nieodebranych połączeń otrzymujesz konkretne zgłoszenia SMS-em.</p></div>
+      <div><span class="ico"><svg aria-hidden="true"><use href="#i-wrench"/></svg></span><h3>Możesz spokojnie pracować</h3><p>Nie musisz przerywać każdej czynności, żeby sprawdzić, kto dzwoni.</p></div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="cena">
   <div class="wrap">
-    <div class="offer">
-      <p class="intro">Chcę umożliwić warsztatom sprawdzenie rozwiązania w praktyce, bez konieczności podejmowania decyzji na podstawie samej prezentacji.</p>
-      <div>
-        <div class="big">0 zł<small>Przetestuj asystenta przez miesiąc za darmo</small></div>
-        <p class="price">Po bezpłatnym miesiącu usługa kosztuje 300 zł miesięcznie. Warunki rezygnacji i ewentualne koszty dodatkowe ustalamy jasno przed rozpoczęciem testu.</p>
-      </div>
-      <div>
-        <h3>Po co kupować w ciemno, skoro możesz najpierw sprawdzić, jak to działa?</h3>
-        <ul class="ticks">
-          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pierwszy miesiąc korzystania za 0 zł.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sprawdzisz, jak asystent obsługuje połączenia.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rzadziej przerwiesz pracę, żeby odebrać telefon.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dowiesz się więcej o klientach, którzy się kontaktowali.</li>
-        </ul>
-        <a class="btn btn-dark" href="#kontakt">Chcę przetestować asystenta</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="whom">
-      <div>
-        <h2>Dla jakich warsztatów jest to rozwiązanie?</h2>
-        <p style="color:var(--muted);font-size:21px;margin-top:22px;max-width:28em">Asystent jest przeznaczony przede wszystkim dla niezależnych warsztatów samochodowych, w których mechanicy często nie mogą odebrać telefonu podczas pracy.</p>
-      </div>
-      <div>
-        <p style="font-weight:700;font-size:21px">Sprawdzi się szczególnie wtedy, gdy:</p>
-        <ul>
-          <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>właściciel sam zajmuje się naprawami i obsługą klientów,</li>
-          <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>telefony przychodzą w trakcie pracy,</li>
-          <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>klienci dzwonią z pytaniami o usterki i terminy,</li>
-          <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>chcesz sprawdzić, czy lepsza obsługa połączeń pomoże Ci zdobywać dodatkowe zlecenia.</li>
+    <div class="sec-head"><h2>Proste i przejrzyste zasady</h2></div>
+    <div class="price">
+      <div class="price-main">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-cash"/></svg></span><div class="sum">300 zł<small>netto / miesiąc + VAT</small></div>
+        <p>W cenie otrzymujesz:</p>
+        <ul class="incl">
+          <li>200 minut rozmów z asystentem AI miesięcznie.</li>
+          <li>Odbieranie przekierowanych, nieodebranych połączeń.</li>
+          <li>Zbieranie informacji o kliencie, samochodzie i problemie.</li>
+          <li>Powiadomienia SMS ze zgłoszeniami.</li>
+          <li>Obsługę podstawowych pytań klientów.</li>
         </ul>
       </div>
+      <div class="terms">
+        <div><span class="ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Dodatkowe minuty</h3><p>Po wykorzystaniu 200 minut każda kolejna minuta kosztuje 1,50 zł netto + VAT.</p></div>
+        <div><span class="ico"><svg aria-hidden="true"><use href="#i-cardoff"/></svg></span><h3>Płatność</h3><p>Rozliczenie odbywa się co miesiąc za pośrednictwem Useme. Nie ma automatycznego pobierania pieniędzy ani automatycznego odnawiania płatności.</p></div>
+        <div><span class="ico"><svg aria-hidden="true"><use href="#i-undo"/></svg></span><h3>Gwarancja pierwszego miesiąca</h3><p>Jeśli w pierwszym miesiącu korzystania uznasz, że Halo Warsztat nie spełnia Twoich oczekiwań, możesz skorzystać z gwarancji zwrotu całej wpłaconej kwoty. Szczegółowe warunki znajdziesz w regulaminie.</p></div>
+      </div>
     </div>
-    <div class="parked" id="parked" aria-hidden="true"></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap" style="max-width:880px">
-    <div class="head" style="margin-bottom:32px"><h2>Najczęstsze pytania</h2></div>
-    <details open><summary>Czy asystent zastępuje pracownika?</summary><p>Nie. Jego zadaniem jest wspierać warsztat w obsłudze telefonów, gdy ludzie są zajęci.</p></details>
-    <details><summary>Czy rozpoznaje usterki samochodu?</summary><p>Zbiera informacje od klienta, ale nie zastępuje diagnostyki mechanika i nie powinien obiecywać konkretnej naprawy bez sprawdzenia auta.</p></details>
-    <details><summary>Czy może umawiać wizyty?</summary><p>Tak. Asystent sprawdza wolne terminy w kalendarzu Google i wpisuje diagnostykę razem z opisem usterki. Zakres zależy od konfiguracji i integracji, a przed wdrożeniem ustalamy, jak działa to w Twoim warsztacie.</p></details>
-    <details><summary>Ile to kosztuje?</summary><p>Pierwszy miesiąc jest bezpłatny. Następnie cena wynosi 300 zł miesięcznie, zgodnie z ustalonymi warunkami.</p></details>
-    <details><summary>Czy muszę od razu zobowiązać się do płatnego abonamentu?</summary><p>Test nie zobowiązuje do zakupu płatnej wersji usługi.</p></details>
-  </div>
-</section>
-
-<section class="alt" id="kontakt">
-  <div class="wrap contact">
+<section id="o-mnie" class="alt">
+  <div class="wrap about">
+    <div class="who">
+      <!-- Aby dodać zdjęcie: zastąp "ŁD" tagiem <img src="data:image/jpeg;base64,..." alt="Łukasz Depta"> -->
+      <div class="photo" role="img" aria-label="Miejsce na zdjęcie Łukasza Depty"><img src ="https://lukaszdepta.github.io/lukasz.jpg" alt="Łukasz Depta"></div>
+      Łukasz Depta
+    </div>
     <div>
-      <h2>Sprawdź, czy asystent sprawdzi się w Twoim warsztacie</h2>
-      <p class="lead">Zostaw kontakt, a porozmawiamy o tym, jak obsługujesz telefony i jak asystent mógłby pomóc w Twojej codziennej pracy.</p>
-      <ul class="contact-info">
-        <li><b>WhatsApp:</b> <a href="https://wa.me/48456775689">+48 456 775 689</a></li>
-        <li><b>Telefon:</b> <a href="tel:+48456775689">+48 456 775 689</a></li>
-        <li><b>E-mail:</b> <a href="mailto:lukaszdepta09@icloud.com">lukaszdepta09@icloud.com</a></li>
-      </ul>
-      <div class="me">
-        <div class="avatar" id="avatar2" role="img" aria-label="Łukasz Depta">ŁD</div>
-        <p><strong>Łukasz Depta</strong>Odezwę się do Ciebie osobiście.</p>
-      </div>
+      <h2>Kilka słów o twórcy</h2>
+      <p>Cześć! Jestem Łukasz i stworzyłem Halo Warsztat.</p>
+      <p>Zależało mi na prostym rozwiązaniu, które pomaga warsztatom nie tracić kontaktu z klientami, nawet kiedy nie ma możliwości odebrania telefonu.</p>
+      <p>Nie chcę tworzyć kolejnego skomplikowanego systemu, który wymaga nauki i codziennej obsługi. Halo Warsztat ma po prostu działać w tle i przekazywać Ci informacje o klientach, którzy próbowali się dodzwonić.</p>
     </div>
-    <form id="lead" novalidate>
-      <label for="f-name">Imię<input id="f-name" name="imie" type="text" autocomplete="given-name" required></label>
-      <label for="f-shop">Nazwa warsztatu<input id="f-shop" name="warsztat" type="text" autocomplete="organization" required></label>
-      <label for="f-phone">Numer telefonu<input id="f-phone" name="telefon" type="tel" autocomplete="tel" required></label>
-      <button class="btn btn-yellow" type="submit">Chcę przetestować asystenta</button>
-      <p class="note" id="note" role="status" hidden></p>
-    </form>
   </div>
 </section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <h2>Kontakt</h2>
+    <p>Masz pytanie dotyczące Halo Warsztat?</p>
+    <p><b>Łukasz Depta</b></p>
+    <div class="cgrid">
+      <a href="mailto:lukaszdepta09@icloud.com"><svg class="ci" aria-hidden="true"><use href="#i-mail"/></svg><span>E-mail</span>lukaszdepta09@icloud.com</a>
+      <a href="tel:+48456775689"><svg class="ci" aria-hidden="true"><use href="#i-phone"/></svg><span>Telefon</span>+48 456 775 689</a>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
-  <div class="wrap foot">
-    <div>
-      <a class="logo" href="#top"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6a1 1 0 0 0-1 .3l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .3-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg></i>Halo Warsztat</a>
-      <p>Asystent AI do obsługi telefonów w warsztatach samochodowych.</p>
+  <div class="wrap">
+    <div class="frow">
+      <div><b>HALO WARSZTAT</b>Halo Warsztat – asystent AI dla warsztatów samochodowych.</div>
+      <ul>
+        <li><a href="https://lukaszdepta.github.io/regulamin.html">Regulamin</a></li>
+      </ul>
     </div>
-    <div class="col">
-      <strong>Kontakt</strong><br>
-      <a href="mailto:lukaszdepta09@icloud.com">lukaszdepta09@icloud.com</a><br>
-      <a href="https://wa.me/48456775689">+48 456 775 689</a>
-    </div>
+    <div class="copy">© 2026 Halo Warsztat. Wszelkie prawa zastrzeżone.</div>
   </div>
 </footer>
 
-<script>
-(function(){
-  /* Samochody rysowane w kodzie: hatchback, sedan, kombi */
-  var CARS={
-    hatch:{body:'M14 90V68Q14 62 22 60L52 56L92 28Q96 26 102 26H186Q194 26 200 31L230 56L266 61Q286 64 286 78V90Z',
-      win:['M62 54L95 31H142V54Z','M148 31H186Q191 31 195 35L220 54H148Z'],door:'M146 56V86'},
-    sedan:{body:'M12 90V64Q12 58 20 57L68 55L96 30Q100 27 106 27H180Q188 27 194 32L226 55L268 60Q288 63 288 78V90Z',
-      win:['M74 53L99 32H142V53Z','M148 32H182Q187 32 191 36L216 53H148Z'],door:'M146 55V86'},
-    van:{body:'M12 90V40Q12 32 22 31L172 29Q192 29 200 38L228 58L268 63Q288 66 288 80V90Z',
-      win:['M26 37H100V56H26Z','M106 37L172 36Q184 36 190 42L214 56H106Z'],door:'M103 37V86'}
-  };
-  function inner(t,c,spin){
-    var d=CARS[t],s='<g class="bob"><path d="'+d.body+'" fill="'+c+'"/>';
-    s+='<path d="M12 83H288V90H12Z" fill="#000" opacity=".16"/>';
-    d.win.forEach(function(w){s+='<path d="'+w+'" fill="var(--glass)"/>'});
-    s+='<path d="'+d.door+'" stroke="#000" stroke-opacity=".25" stroke-width="2"/>';
-    s+='<path d="M26 64H268" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>';
-    s+='<rect x="272" y="66" width="14" height="7" rx="2" fill="#FFE9A0"/><rect x="12" y="68" width="6" height="10" rx="1.5" fill="#D32F2F"/>';
-    [70,228].forEach(function(x){
-      s+='<path d="M'+(x-23)+' 90A23 23 0 0 1 '+(x+23)+' 90Z" fill="#232323"/>';
-      s+='<g'+(spin?' class="spin"':'')+'><circle cx="'+x+'" cy="90" r="17" fill="#0D0D0D"/><circle cx="'+x+'" cy="90" r="9" fill="#C9CDD1"/><path d="M'+x+' 82V98M'+(x-8)+' 90H'+(x+8)+'" stroke="#8E959B" stroke-width="2"/></g>';
-    });
-    return s+'</g>';
-  }
-  var SH='<ellipse cx="150" cy="108" rx="128" ry="4" fill="#000" opacity=".2"/>';
-  function car(t,c,spin){return '<svg class="car" viewBox="0 0 300 112" aria-hidden="true">'+SH+inner(t,c,spin)+'</svg>'}
-
-  /* Scena z warsztatem */
-  var sc='<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg">';
-  sc+='<rect x="0" y="258" width="960" height="42" fill="var(--road)"/>';
-  sc+='<rect x="0" y="252" width="960" height="6" fill="var(--line)"/>';
-  sc+='<path d="M0 282H960" stroke="var(--yellow)" stroke-width="4" stroke-dasharray="46 34"/>';
-  sc+='<rect x="40" y="76" width="370" height="176" fill="var(--wall)"/>';
-  sc+='<rect x="28" y="56" width="394" height="24" fill="#1A1A1A"/>';
-  sc+='<rect x="90" y="92" width="270" height="52" rx="5" fill="#FFC20E"/>';
-  sc+='<text class="sign" x="225" y="131" text-anchor="middle" fill="#1A1A1A">HALO WARSZTAT</text>';
-  sc+='<rect x="66" y="160" width="140" height="92" fill="var(--door)"/>';
-  for(var i=0;i<7;i++){sc+='<rect x="66" y="'+(172+i*12)+'" width="140" height="3" fill="#000" opacity=".12"/>'}
-  sc+='<rect x="246" y="160" width="140" height="92" fill="#1D1D1D"/>';
-  sc+='<rect x="246" y="160" width="140" height="28" fill="var(--door)"/>';
-  sc+='<rect x="246" y="178" width="140" height="3" fill="#000" opacity=".15"/>';
-  sc+='<circle cx="316" cy="196" r="9" fill="#FFC20E" opacity=".9"/><path d="M316 188V178" stroke="#FFC20E" stroke-width="3"/>';
-  sc+='<rect x="268" y="226" width="96" height="10" rx="3" fill="#3B3B3B"/><rect x="278" y="236" width="8" height="16" fill="#3B3B3B"/><rect x="346" y="236" width="8" height="16" fill="#3B3B3B"/>';
-  sc+='<circle cx="400" cy="46" r="32" fill="#FFC20E"/>';
-  sc+='<g class="ring"><path transform="translate(382 28) scale(1.5)" d="M20 15.5c-1.2 0-2.4-.2-3.6-.6a1 1 0 0 0-1 .3l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .3-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z" fill="#1A1A1A"/></g>';
-  sc+='<path class="rip a" d="M446 32Q458 46 446 60" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>';
-  sc+='<path class="rip b" d="M458 22Q478 46 458 70" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>';
-  sc+='<svg x="440" y="168" width="250" height="93" viewBox="0 0 300 112">'+SH+inner('hatch','#D9482B')+'</svg>';
-  sc+='<svg x="702" y="168" width="250" height="93" viewBox="0 0 300 112">'+SH+inner('sedan','#2F6FD6')+'</svg>';
-  sc+='</svg>';
-  document.getElementById('scene').innerHTML=sc;
-
-  /* Jadące samochody */
-  var types=['hatch','sedan','van','hatch','sedan'],cols=['#D9482B','#2F6FD6','#D5D9DC','#3E9B5F','#7A5CC8'],tr='';
-  for(var r=0;r<2;r++){for(var k=0;k<types.length;k++){tr+=car(types[k],cols[k],true)}}
-  document.getElementById('track').innerHTML=tr;
-
-  /* Zaparkowane samochody */
-  document.getElementById('parked').innerHTML=car('sedan','#F2B705')+car('van','#2F6FD6')+car('hatch','#3E9B5F');
-
-  /* Fala dźwiękowa */
-  var hs=[.35,.6,.9,.5,.75,1,.45,.8,.3,.65,.95,.55,.4,.85,.6,.3,.7,.9,.5,.8,.35,.6,1,.45,.7,.3,.85,.55,.75,.4,.9,.6],
-      wv=document.getElementById('wave'),h='';
-  hs.forEach(function(v,i){h+='<span style="--h:'+Math.round(v*100)+'%;--i:'+i+'"></span>'});
-  wv.innerHTML=h;
-
-  /* ===== DEMO: odtwarzanie nagrania + czat zsynchronizowany z dźwiękiem ===== */
-  var play=document.getElementById('play'),
-      icon=document.getElementById('playIcon'),
-      chat=document.getElementById('chat'),
-      cal=document.getElementById('cal'),
-      note=document.getElementById('note'),
-      audioNote=document.getElementById('audioNote'),
-      lines=chat.querySelectorAll('.b'),
-      running=false,
-      failed=false,
-      failMsg='';
-
-  var P='<path d="M8 5v14l11-7z"/>', S='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
-
-  /* Komunikat formularza */
-  function showNote(msg){
-    if(!note)return;
-    note.hidden=!msg;
-    note.textContent=msg||'';
-  }
-  /* Komunikat przy odtwarzaczu (widoczny od razu pod przyciskiem) */
-  function showAudioNote(msg){
-    if(!audioNote)return;
-    audioNote.hidden=!msg;
-    audioNote.textContent=msg||'';
-  }
-
-  /* Plik z nagraniem: ma leżeć w tym samym folderze co index.html.
-     Gdy pierwsza nazwa nie zadziała, strona sprawdza kilka typowych pomyłek w nazwie. */
-  var SRC=['demo-1.mp3','demo-1.MP3','Demo-1.mp3','demo-1.mp3.mp3'],idx=0;
-  var audio=new Audio();
-  audio.preload='auto';
-  audio.src=SRC[0];
-
-  /* Czat pojawia się razem z dźwiękiem: im dłuższa kwestia, tym dłużej trwa */
-  var lens=[],total=0,starts=[];
-  lines.forEach(function(l){var n=l.textContent.length;lens.push(n);total+=n});
-  var acc=0;
-  lens.forEach(function(n){starts.push(acc/total);acc+=n});
-
-  function sync(){
-    if(!running)return;
-    var d=(audio.duration&&isFinite(audio.duration)&&audio.duration>0)?audio.duration:75;
-    var r=audio.currentTime/d;
-    lines.forEach(function(l,i){l.classList.toggle('show',r>=starts[i])});
-    cal.classList.toggle('pop',r>=0.93);
-  }
-  audio.addEventListener('timeupdate',sync);
-  audio.addEventListener('playing',sync);
-
-  function stop(){
-    running=false;
-    wv.classList.remove('on');
-    chat.classList.remove('run');
-    cal.classList.remove('pop');
-    lines.forEach(function(l){l.classList.remove('show')});
-    icon.innerHTML=P;
-    play.setAttribute('aria-label','Odtwórz demo');
-    try{audio.pause();audio.currentTime=0}catch(e){}
-  }
-
-  /* Sprawdza, dlaczego nagranie się nie wczytało, i podaje konkretny powód */
-  function diagnose(){
-    failMsg='Nie mogę odtworzyć nagrania demo-1.mp3. Sprawdź, czy plik leży w tym samym folderze co index.html i czy nazywa się dokładnie demo-1.mp3, bez drugiego ".mp3" na końcu.';
-    try{
-      fetch(SRC[0],{method:'HEAD'}).then(function(r){
-        if(r.ok){
-          failMsg='Plik demo-1.mp3 jest na serwerze, ale przeglądarka nie potrafi go odtworzyć. Zapisz go ponownie jako zwykły MP3 (np. w Audacity albo na cloudconvert.com) i wgraj jeszcze raz.';
-        }else if(r.status===404){
-          failMsg='Na serwerze nie ma pliku demo-1.mp3 obok strony. Wgraj go do tego samego folderu co index.html.';
-        }
-        if(!audioNote.hidden)showAudioNote(failMsg);
-      }).catch(function(){});
-    }catch(e){}
-  }
-
-  audio.addEventListener('error',function(){
-    if(idx<SRC.length-1){
-      idx++;
-      audio.src=SRC[idx];
-      audio.load();
-      if(running){var p=audio.play();if(p&&p.catch)p.catch(function(){})}
-      return;
-    }
-    failed=true;
-    diagnose();
-    if(running){stop();showAudioNote(failMsg)}
-  });
-
-  audio.addEventListener('ended',function(){
-    setTimeout(stop,1500);
-  });
-
-  play.addEventListener('click',function(){
-    if(running){stop();return}
-    showAudioNote('');
-    if(failed){showAudioNote(failMsg);return}
-    running=true;
-    wv.classList.add('on');
-    chat.classList.add('run');
-    cal.classList.remove('pop');
-    lines.forEach(function(l){l.classList.remove('show')});
-    lines[0].classList.add('show');
-    icon.innerHTML=S;
-    play.setAttribute('aria-label','Zatrzymaj demo');
-    try{audio.currentTime=0}catch(e){}
-    try{
-      var pr=audio.play();
-      if(pr&&typeof pr.catch==='function'){
-        pr.catch(function(err){
-          if(err&&err.name==='NotAllowedError'){
-            stop();
-            showAudioNote('Przeglądarka zablokowała dźwięk. Kliknij przycisk jeszcze raz.');
-          }
-          /* Inne błędy obsługuje zdarzenie "error" powyżej. */
-        });
-      }
-    }catch(e){}
-  });
-  /* ===== /DEMO ===== */
-
-  /* Formularz: na razie podgląd */
-  var form=document.getElementById('lead');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=document.getElementById('f-name').value.trim(),
-        shop=document.getElementById('f-shop').value.trim(),
-        phone=document.getElementById('f-phone').value.trim(),
-        digits=phone.replace(/\D/g,'');
-    showNote('');
-    if(!name){showNote('Wpisz swoje imię.');document.getElementById('f-name').focus();return}
-    if(!shop){showNote('Wpisz nazwę warsztatu.');document.getElementById('f-shop').focus();return}
-    if(!phone){showNote('Wpisz numer telefonu.');document.getElementById('f-phone').focus();return}
-    if(digits.length<9||digits.length>12||!/^[+\d\s()-]+$/.test(phone)){
-      showNote('Wpisz poprawny numer telefonu, np. 600 123 456.');
-      document.getElementById('f-phone').focus();
-      return;
-    }
-    var msg='Dzień dobry, mam na imię '+name+', prowadzę warsztat: '+shop+'. Mój numer telefonu to '+phone+'. Chcę przetestować asystenta.';
-    window.location.href='https://wa.me/48456775689?text='+encodeURIComponent(msg);
-  });
-
-  /* Zdjęcie profilowe (opcjonalne) */
-  var PHOTO='lukasz.jpg';
-  if(PHOTO){['avatar','avatar2'].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el){el.innerHTML='<img alt="Łukasz Depta" src="'+PHOTO+'">'}
-  })}
-})();
-</script>
 
 </body>
 </html>
