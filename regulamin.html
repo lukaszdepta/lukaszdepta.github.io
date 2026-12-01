@@ -1,152 +1,213 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Regulamin | Halo Warsztat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regulamin – Halo Warsztat</title>
 <style>
 :root{
-  --bg:#FFFFFF; --alt:#F2F3F4; --surface:#FFFFFF; --ink:#1A1A1A; --muted:#575B5F; --line:#DADDE0;
-  --yellow:#FFC20E; --on-yellow:#1A1A1A;
-  --foot-bg:#1A1A1A; --foot-ink:#F2F2F2; --foot-muted:#A9A9A9;
-  --f-head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  color-scheme:light;
+  --navy:#0e2036; --navy-2:#173152; --accent:#4aa3ff; --accent-ink:#0b63c4;
+  --bg:#ffffff; --bg-alt:#f3f6fa; --text:#14202e; --muted:#566678; --line:#dde4ec; --card:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#161616; --alt:#1D1D1D; --surface:#242424; --ink:#F2F2F2; --muted:#ABABAB; --line:#383838; --foot-bg:#0B0B0B; color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.narrow{max-width:820px;margin:0}
-h1,h2{font-family:var(--f-head);margin:0;text-wrap:balance;text-transform:uppercase;font-weight:800;letter-spacing:.005em}
-p{margin:0}
-a{color:var(--ink)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:3px solid var(--ink);font:700 17px/1 var(--f-body);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 30px/1 var(--f-head);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
-.logo i{width:44px;height:44px;border-radius:10px;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;flex:none}
-.intro{padding-block:clamp(24px,5vw,56px) 40px}
-.intro .tag{display:inline-block;font:700 15px/1 var(--f-body);padding:8px 12px;border-radius:8px;background:var(--yellow);color:var(--on-yellow);margin-bottom:20px}
-.intro h1{font-size:clamp(32px,5.4vw,60px);line-height:1}
-.intro .lead{color:var(--muted);margin-top:20px;font-size:clamp(18px,2vw,21px);max-width:36em}
-.toc{background:var(--alt);padding-block:48px}
-.toc h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:22px}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
-.toc li{border-bottom:2px solid var(--line)}
-.toc a{display:flex;gap:10px;padding:12px 0;text-decoration:none;font-size:18px;line-height:1.35}
-.toc a b{flex:none;min-width:3.2em;font:800 21px/1.2 var(--f-head)}
-.toc a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px}
-.doc{padding-block:24px 80px}
-.par{padding-top:48px}
-.par h2{font-size:clamp(25px,3.6vw,40px);line-height:1.08;padding-bottom:14px;border-bottom:4px solid var(--yellow);overflow-wrap:anywhere}
-.par h2 span{margin-right:.35em}
-.par ol{margin:18px 0 0;padding-left:1.9em}
-.par ol>li{padding:8px 0 8px .3em}
-.par ol>li::marker{font-weight:700;color:var(--muted)}
-.par ul{margin:10px 0 4px;padding-left:1.2em}
-.par ul li{padding:3px 0;list-style:none;position:relative}
-.par ul li::before{content:"";position:absolute;left:-1.1em;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
-.par a{font-weight:600;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:3px;word-break:break-word}
-.par strong{font-weight:700;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--yellow) 55%,transparent) 60%)}
-.back{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.back .btn{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
-.accept{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:3px solid var(--yellow);box-shadow:0 -8px 24px rgba(0,0,0,.12);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.accept a{display:flex;align-items:center;justify-content:center;gap:12px;max-width:1048px;margin:0 auto;min-height:60px;padding:10px 20px;border-radius:12px;background:#25D366;color:#0B2E1A;text-decoration:none;font:800 clamp(14px,2.4vw,18px)/1.2 var(--f-body);text-transform:uppercase;text-align:center;letter-spacing:.01em;transition:transform .15s}
-.accept a:hover{transform:translateY(-2px)}
-.accept svg{flex:none}
-footer{padding-bottom:calc(56px + 84px)}
-footer{background:var(--foot-bg);color:var(--foot-ink);padding-block:56px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
-footer .logo{color:var(--foot-ink)}
-footer p{color:var(--foot-muted);font-size:17px;margin-top:14px;max-width:26em}
-.col{font-size:17px;line-height:1.9;color:var(--foot-muted)}
-.col a{color:var(--foot-muted);text-decoration:none}
-.col a:hover{color:var(--yellow)}
-.col strong{color:var(--foot-ink)}
-@media (max-width:720px){
-  body{font-size:18px}
-  .toc ol{grid-template-columns:minmax(0,1fr)}
-  .top .btn{display:none}
-  .par ol{padding-left:1.6em}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0a1626;--bg-alt:#0f1d31;--text:#e7eef7;--muted:#9bb0c7;--line:#213650;--card:#122339;--accent-ink:#6db6ff}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.top .btn,.back,.toc,.accept{display:none}body{font-size:12pt}}
+:root[data-theme="dark"]{--bg:#0a1626;--bg-alt:#0f1d31;--text:#e7eef7;--muted:#9bb0c7;--line:#213650;--card:#122339;--accent-ink:#6db6ff}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+h1,h2{line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:750}
+p{margin:0 0 1em}
+
+.top{background:repeating-radial-gradient(circle at 85% 70%,transparent 0 46px,rgba(74,163,255,.09) 47px 48px),var(--navy);color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:22px 0}
+.brand{font-weight:800;letter-spacing:.06em;text-decoration:none;font-size:18px}
+.brand span{color:var(--accent)}
+nav a.back{color:#c3d3e6;font-size:15px;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
+nav a.back:hover{color:#fff;border-bottom-color:var(--accent)}
+.head{padding:40px 0 64px}
+.head h1{font-size:clamp(36px,6vw,60px)}
+.head p{color:#c3d3e6;font-size:18px;margin:18px 0 0;max-width:52ch}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.toc a{font-size:14px;text-decoration:none;color:#fff;background:var(--navy-2);border-radius:999px;padding:6px 14px}
+.toc a:hover{outline:2px solid var(--accent)}
+
+main{padding:30px 0 70px}
+article{display:grid;grid-template-columns:56px 1fr;gap:6px 24px;padding:44px 0;border-bottom:1px solid var(--line)}
+article:last-child{border:0}
+.num{width:52px;height:52px;border-radius:14px;background:rgba(74,163,255,.14);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:22px}
+article h2{font-size:clamp(24px,3.2vw,30px);align-self:center}
+.body{grid-column:2}
+.body p,.body li{color:var(--text)}
+.body ul,.body ol{margin:0 0 1em;padding:0;list-style:none;display:grid;gap:10px}
+.body ul li{position:relative;padding-left:28px}
+.body ul li::before{content:"";position:absolute;left:8px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.body ol{counter-reset:o}
+.body ol li{counter-increment:o;position:relative;padding:14px 18px 14px 62px;background:var(--bg-alt);border-radius:12px}
+.body ol li::before{content:counter(o);position:absolute;left:16px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.price{background:var(--navy);color:#fff;border-radius:16px;padding:26px 28px;margin:0 0 20px;position:relative;overflow:hidden}
+.price b{font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;line-height:1.1;display:block}
+.price span{color:#a9bdd4;font-size:16px}
+.price::after{content:"";position:absolute;right:-60px;bottom:-60px;width:170px;height:170px;border-radius:50%;border:2px solid rgba(74,163,255,.28);box-shadow:0 0 0 24px rgba(74,163,255,.07)}
+.callout{border-left:4px solid var(--accent);background:var(--bg-alt);border-radius:0 12px 12px 0;padding:16px 20px;margin:6px 0 1em}
+.callout p{margin:0}
+.body a{color:var(--accent-ink);font-weight:600}
+.contact{background:var(--bg-alt);border-radius:16px;padding:24px 28px}
+.contact p{margin:0 0 .6em}
+.contact p:last-child{margin:0;color:var(--muted)}
+
+footer{background:#091829;color:#a9bdd4;padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:15px}
+.frow{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+footer b{display:block;color:#fff;letter-spacing:.06em;margin-bottom:4px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.copy{border-top:1px solid #1c3250;margin-top:28px;padding-top:20px;font-size:14px}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  article{grid-template-columns:48px 1fr;gap:6px 16px}
+  .num{width:46px;height:46px;font-size:19px}
+  .body{grid-column:1 / -1;margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap wide">
-  <header class="top">
-    <a class="logo" href="index.html" aria-label="Halo Warsztat, strona główna"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6a1 1 0 0 0-1 .3l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .3-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg></i>Halo Warsztat</a>
-    <a class="btn" href="index.html">← Strona główna</a>
-  </header>
-</div>
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Menu">
+      <a class="brand" href="https://claude.ai/artifact/CvdSMEMqVuN3cwCRDAPCRM">HALO <span>WARSZTAT</span></a>
+      <a class="back" href="https://claude.ai/artifact/CvdSMEMqVuN3cwCRDAPCRM">Wróć na stronę główną</a>
+    </nav>
+    <div class="head">
+      <h1>Regulamin</h1>
+      <p>Zasady korzystania z Halo Warsztat, napisane prostym językiem.</p>
+      <div class="toc">
+        <a href="#czym-jest">1. Czym jest</a>
+        <a href="#jak-dziala">2. Jak działa</a>
+        <a href="#cena">3. Cena</a>
+        <a href="#gwarancja">4. Gwarancja</a>
+        <a href="#dane">5. Dane</a>
+        <a href="#wazne">6. Ważne</a>
+        <a href="#kontakt">7. Kontakt</a>
+      </div>
+    </div>
+  </div>
+</header>
 
+<main>
 <div class="wrap">
-  <div class="intro narrow">
-    <span class="tag">Wersja 2.2 — 29.10.2026 r.</span>
-    <h1>REGULAMIN DARMOWEGO TESTU USŁUGI ASYSTENTA AI ORAZ UMOWA POWIERZENIA PRZETWARZANIA DANYCH OSOBOWYCH</h1>
-    <p class="lead">Zasady bezpłatnego testowania asystenta AI oraz warunki powierzenia przetwarzania danych osobowych. Dokument obowiązuje między Łukaszem Deptą a warsztatem samochodowym.</p>
+
+<article id="czym-jest">
+  <div class="num">1</div><h2>Czym jest Halo Warsztat?</h2>
+  <div class="body">
+    <p>Halo Warsztat to telefoniczny asystent AI, który odbiera połączenia, których warsztat nie zdążył odebrać.</p>
+    <p>Asystent:</p>
+    <ul>
+      <li>informuje rozmówcę, że jest sztuczną inteligencją i że rozmowa jest nagrywana;</li>
+      <li>pyta o imię, samochód i problem, z którym dzwoni klient;</li>
+      <li>zbiera najważniejsze informacje o zgłoszeniu;</li>
+      <li>wysyła warsztatowi SMS z podsumowaniem rozmowy.</li>
+    </ul>
+    <p>Asystent może również odpowiadać na podstawowe pytania klientów, korzystając z informacji przekazanych przez warsztat.</p>
   </div>
+</article>
+
+<article id="jak-dziala">
+  <div class="num">2</div><h2>Jak to działa?</h2>
+  <div class="body">
+    <ol>
+      <li>Warsztat ustawia u swojego operatora przekierowanie nieodebranych połączeń.</li>
+      <li>Jeśli nikt nie odbierze telefonu, połączenie trafia do asystenta AI.</li>
+      <li>Asystent rozmawia z klientem i zbiera informacje.</li>
+      <li>Warsztat otrzymuje SMS ze zgłoszeniem i może oddzwonić do klienta.</li>
+    </ol>
+    <div class="callout"><p>Asystent przejmuje nieodebrane połączenia. Nie zastępuje mechanika i nie umawia automatycznie napraw.</p></div>
+  </div>
+</article>
+
+<article id="cena">
+  <div class="num">3</div><h2>Ile kosztuje usługa?</h2>
+  <div class="body">
+    <div class="price"><b>300 zł</b><span>netto + VAT za 200 minut rozmów</span></div>
+    <ul>
+      <li>Po wykorzystaniu limitu każda rozpoczęta dodatkowa minuta kosztuje 1,50 zł netto + VAT.</li>
+      <li>Dodatkowe minuty są rozliczane przy kolejnym okresie korzystania z usługi.</li>
+      <li>Niewykorzystane minuty nie przechodzą na kolejny okres.</li>
+    </ul>
+    <p>Kolejny okres wymaga ponownego uzgodnienia i opłacenia zamówienia. Nie ma automatycznego przedłużania ani automatycznego pobierania pieniędzy.</p>
+    <p>Useme wystawia warsztatowi fakturę za usługę. Umowa o dzieło jest zawierana pomiędzy wykonawcą a Useme.</p>
+    <p>Okres korzystania z usługi można indywidualnie przedłużyć, np. z powodu świąt lub przerwy w pracy warsztatu.</p>
+  </div>
+</article>
+
+<article id="gwarancja">
+  <div class="num">4</div><h2>Gwarancja zwrotu pieniędzy</h2>
+  <div class="body">
+    <p>Pierwszy okres korzystania z usługi objęty jest gwarancją zwrotu pieniędzy.</p>
+    <p>Jeśli po przetestowaniu uznasz, że asystent się nie sprawdza, możesz zgłosić chęć rezygnacji przed kolejnym okresem. Wystarczy napisać:</p>
+    <ul>
+      <li>SMS: <a href="sms:+48456775689">+48 456 775 689</a></li>
+      <li>E-mail: <a href="mailto:lukaszdepta09@icloud.com">lukaszdepta09@icloud.com</a></li>
+    </ul>
+    <p>Możemy porozmawiać o powodach rezygnacji, żeby poprawić usługę, ale rozmowa nie jest warunkiem otrzymania zwrotu.</p>
+    <p>Zwrot obejmuje kwotę zapłaconą za pierwszy okres i jest realizowany z uwzględnieniem rozliczenia przez Useme.</p>
+  </div>
+</article>
+
+<article id="dane">
+  <div class="num">5</div><h2>Nagrania i dane klientów</h2>
+  <div class="body">
+    <ul>
+      <li>Asystent informuje rozmówcę, że jest AI i że rozmowa jest nagrywana.</li>
+      <li>Nagrania i transkrypcje są przechowywane w systemie Vapi. Aktualna konfiguracja przewiduje 14 dni przechowywania rozmów.</li>
+      <li>Nie przechowujemy własnych kopii nagrań poza Vapi.</li>
+      <li>Na prośbę warsztatu możemy spróbować przekazać nagranie, jeśli nadal jest dostępne.</li>
+      <li>Dane potrzebne do przygotowania zgłoszenia są przetwarzane przez systemy wykorzystywane do obsługi asystenta i wysyłania SMS.</li>
+      <li>Warsztat otrzymuje zgłoszenie SMS i odpowiada za jego dalszą obsługę.</li>
+    </ul>
+    <div class="callout"><p>Warsztat powinien poinformować swoich klientów o przetwarzaniu ich danych, w tym o nagrywaniu rozmów i korzystaniu z asystenta AI.</p></div>
+  </div>
+</article>
+
+<article id="wazne">
+  <div class="num">6</div><h2>Ważne informacje</h2>
+  <div class="body">
+    <p>Asystent AI może czasami źle zrozumieć rozmówcę lub udzielić niepełnej odpowiedzi. Nie gwarantujemy, że każda rozmowa przebiegnie bezbłędnie.</p>
+    <p>Warsztat odpowiada za przekazanie aktualnych informacji o swoich usługach, cenach i godzinach pracy.</p>
+    <p>Halo Warsztat pomaga odbierać nieodebrane połączenia i zbierać zgłoszenia, ale nie zastępuje kontaktu z klientem ani pracy mechanika.</p>
+  </div>
+</article>
+
+<article id="kontakt">
+  <div class="num">7</div><h2>Kontakt</h2>
+  <div class="body">
+    <div class="contact">
+      <p><b>Halo Warsztat</b></p>
+      <p>Marzena Depta – formalna wykonawczyni zlecenia realizowanego przez Useme.</p>
+      <p>Łukasz Depta – techniczna realizacja i obsługa usługi.</p>
+      <p>E-mail: <a href="mailto:lukaszdepta09@icloud.com">lukaszdepta09@icloud.com</a></p>
+      <p>Telefon: <a href="tel:+48456775689">+48 456 775 689</a></p>
+      <p>Rozliczenie zamówienia odbywa się przez Useme.</p>
+    </div>
+  </div>
+</article>
+
 </div>
-
-<nav class="toc" aria-label="Spis treści">
-  <div class="wrap">
-    <h2>Spis treści</h2>
-    <ol><li><a href="#p1"><b>§ 1.</b> Dane usługodawcy</a></li><li><a href="#p2"><b>§ 2.</b> Przedmiot usługi</a></li><li><a href="#p3"><b>§ 3.</b> Darmowy okres testowy</a></li><li><a href="#p4"><b>§ 4.</b> Rezerwowanie wizyt w Google Calendar</a></li><li><a href="#p5"><b>§ 5.</b> Obowiązki warsztatu</a></li><li><a href="#p6"><b>§ 6.</b> Obowiązki Usługodawcy</a></li><li><a href="#p7"><b>§ 7.</b> Odpowiedzialność i ograniczenia</a></li><li><a href="#p8"><b>§ 8.</b> Dostępność i zakończenie usługi</a></li><li><a href="#p9"><b>§ 9.</b> Dane osobowe — role stron</a></li><li><a href="#p10"><b>§ 10.</b> Zakres i cel powierzenia danych</a></li><li><a href="#p11"><b>§ 11.</b> Obowiązki podmiotu przetwarzającego</a></li><li><a href="#p12"><b>§ 12.</b> Dostawcy technologii i usługi zewnętrzne</a></li><li><a href="#p13"><b>§ 13.</b> Bezpieczeństwo, przechowywanie i usuwanie danych</a></li><li><a href="#p14"><b>§ 14.</b> Naruszenia ochrony danych</a></li><li><a href="#p15"><b>§ 15.</b> Obowiązki warsztatu jako administratora</a></li><li><a href="#p16"><b>§ 16.</b> Poufność</a></li><li><a href="#p17"><b>§ 17.</b> Postanowienia końcowe</a></li><li><a href="#p18"><b>§ 18.</b> Akceptacja regulaminu i powierzenia danych</a></li></ol>
-  </div>
-</nav>
-
-<main class="doc">
-  <div class="wrap">
-<div class="narrow">
-<section class="par" id="p1"><h2><span>§ 1.</span> Dane usługodawcy</h2><ol><li>Usługodawcą jest Łukasz Depta, dalej zwany „Usługodawcą”.</li><li>Dane kontaktowe Usługodawcy:<ul><li>E-mail: <a href="mailto:lukaszdepta09@icloud.com">lukaszdepta09@icloud.com</a></li><li>WhatsApp: <a href="https://wa.me/48456775689">https://wa.me/48456775689</a></li><li>Strona internetowa: <a href="https://lukaszdepta.github.io/">https://lukaszdepta.github.io/</a></li></ul></li><li>Usługa jest przeznaczona dla warsztatów samochodowych zainteresowanych automatyzacją obsługi połączeń telefonicznych i umawiania wizyt.</li></ol></section>
-<section class="par" id="p2"><h2><span>§ 2.</span> Przedmiot usługi</h2><ol><li>Usługodawca udostępnia warsztatowi samochodowemu asystenta telefonicznego opartego na sztucznej inteligencji, dalej zwanego „Asystentem”.</li><li>Asystent wspiera warsztat w obsłudze połączeń telefonicznych, w szczególności gdy pracownicy warsztatu nie mogą odebrać telefonu.</li><li>W zależności od konfiguracji Asystent może:<ul><li>odbierać połączenia przekierowane z numeru warsztatu;</li><li>udzielać informacji o warsztacie i zakresie świadczonych usług na podstawie przekazanych mu danych;</li><li>zbierać dane kontaktowe klienta;</li><li>zbierać informacje o pojeździe, w tym jego marce, modelu i zgłaszanym problemie;</li><li>ustalać, jakiej usługi lub diagnostyki potrzebuje klient;</li><li>sprawdzać dostępność terminów w podłączonym kalendarzu;</li><li>proponować dostępne terminy wizyt;</li><li><strong>rezerwować wizyty i zapisywać je bezpośrednio w Google Calendar warsztatu</strong>;</li><li>przekazywać warsztatowi podsumowania rozmów oraz informacje o dokonanych rezerwacjach;</li><li>wysyłać powiadomienia lub zgłoszenia za pośrednictwem skonfigurowanych kanałów.</li></ul></li><li>Zakres funkcji zależy od wdrożenia, dostępnych integracji i konfiguracji uzgodnionej z warsztatem.</li><li>Asystent jest narzędziem wspierającym pracę warsztatu. Nie zastępuje mechanika, nie przeprowadza fizycznej diagnostyki pojazdu i nie gwarantuje prawidłowego rozpoznania usterki.</li></ol></section>
-<section class="par" id="p3"><h2><span>§ 3.</span> Darmowy okres testowy</h2><ol><li>Usługodawca udostępnia warsztatowi możliwość przetestowania usługi przez <strong>30 dni kalendarzowych od dnia aktywacji testu</strong>.</li><li>Test jest bezpłatny i nie zobowiązuje warsztatu do wykupienia usługi po jego zakończeniu.</li><li>W trakcie testu warsztat może sprawdzić działanie Asystenta, w tym obsługę połączeń i rezerwowanie wizyt w Google Calendar, o ile odpowiednie integracje zostały skonfigurowane.</li><li>Przed rozpoczęciem testu strony uzgadniają zakres wdrożenia, sposób przekierowania połączeń, konfigurację kalendarza oraz inne niezbędne ustawienia.</li><li>Po upływie 30 dni test kończy się, chyba że strony uzgodnią kontynuację usługi.</li><li>Kontynuacja usługi na warunkach płatnych wymaga odrębnego uzgodnienia ceny, zakresu usługi i sposobu rozliczenia.</li><li>Brak zgody na kontynuację nie powoduje obowiązku zapłaty za okres testowy.</li><li>Po zakończeniu testu Usługodawca może wyłączyć usługę. Zasady dotyczące danych osobowych określa dalsza część dokumentu.</li></ol></section>
-<section class="par" id="p4"><h2><span>§ 4.</span> Rezerwowanie wizyt w Google Calendar</h2><ol><li>Asystent może rezerwować terminy wizyt klientów w kalendarzu Google Calendar wskazanym przez warsztat.</li><li>Rezerwacja może obejmować termin wizyty, dane kontaktowe klienta, informacje o pojeździe oraz krótki opis zgłaszanego problemu — w zakresie niezbędnym do obsługi wizyty.</li><li>Asystent proponuje terminy na podstawie informacji o dostępności uzyskanych z podłączonego kalendarza oraz ustawień przekazanych przez warsztat.</li><li><strong>Termin uznaje się za zarezerwowany za pośrednictwem Asystenta dopiero po skutecznym zapisaniu rezerwacji w kalendarzu.</strong> Jeżeli zapis się nie powiedzie albo system nie potwierdzi jego wykonania, Asystent nie powinien przedstawiać terminu jako potwierdzonej rezerwacji.</li><li>Warsztat odpowiada za:<ul><li>prawidłowe skonfigurowanie kalendarza i integracji;</li><li>określenie godzin pracy, dostępności oraz zasad umawiania wizyt;</li><li>aktualizowanie dostępności i niedostępności terminów;</li><li>kontrolowanie wpisów w kalendarzu;</li><li>informowanie Usługodawcy o zmianach wpływających na rezerwacje.</li></ul></li><li>Warsztat powinien regularnie sprawdzać rezerwacje i reagować na ewentualne błędy, konflikty terminów lub zmiany dostępności.</li><li>Rezerwacja nie oznacza gwarancji wykonania naprawy podczas wizyty. Może dotyczyć oględzin, konsultacji, diagnostyki lub innej uzgodnionej czynności.</li><li>Jeżeli z powodu awarii integracji, niedostępności kalendarza lub innego błędu rezerwacja nie zostanie poprawnie zapisana, może być konieczne ręczne uzgodnienie terminu z klientem.</li><li>Zmiana lub anulowanie rezerwacji odbywa się zgodnie z funkcjami wdrożonego systemu oraz zasadami ustalonymi z warsztatem.</li></ol></section>
-<section class="par" id="p5"><h2><span>§ 5.</span> Obowiązki warsztatu</h2><ol><li>Warsztat zobowiązuje się do:<ul><li>przekazania prawdziwych i aktualnych informacji o działalności, usługach i godzinach pracy;</li><li>skonfigurowania przekierowania połączeń, jeśli jest wymagane;</li><li>zapewnienia prawidłowego dostępu do Google Calendar w zakresie niezbędnym do świadczenia usługi;</li><li>ustalenia zasad rezerwowania terminów i przekazania ich Usługodawcy;</li><li>sprawdzania rezerwacji oraz informacji przekazywanych przez Asystenta;</li><li>informowania Usługodawcy o błędach, zmianach konfiguracji i problemach z działaniem usługi;</li><li>realizowania obowiązków prawnych dotyczących danych osobowych, w tym obowiązków informacyjnych wobec osób dzwoniących.</li></ul></li><li>Warsztat nie powinien udostępniać Asystentowi danych, których przetwarzanie nie jest potrzebne do obsługi połączenia lub rezerwacji wizyty.</li><li>Warsztat odpowiada za treść informacji przekazanych do systemu, ustawienia dostępności terminów oraz decyzje dotyczące organizacji pracy i wykonania usług serwisowych.</li></ol></section>
-<section class="par" id="p6"><h2><span>§ 6.</span> Obowiązki Usługodawcy</h2><ol><li>Usługodawca zobowiązuje się do:<ul><li>skonfigurowania usługi w zakresie uzgodnionym z warsztatem;</li><li>podejmowania uzasadnionych działań w celu utrzymania prawidłowego działania Asystenta;</li><li>informowania warsztatu o znanych istotnych problemach technicznych wpływających na usługę;</li><li>stosowania odpowiednich środków bezpieczeństwa w odniesieniu do przetwarzanych danych;</li><li>przetwarzania danych osobowych zgodnie z udokumentowanymi instrukcjami warsztatu i obowiązującymi przepisami.</li></ul></li><li>Usługodawca może korzystać z dostawców technologii wymienionych w § 12.</li><li>Usługodawca nie gwarantuje całkowicie nieprzerwanego działania usługi, ponieważ zależy ono również od dostępności sieci telefonicznej, Internetu, integracji, kalendarza i usług zewnętrznych.</li></ol></section>
-<section class="par" id="p7"><h2><span>§ 7.</span> Odpowiedzialność i ograniczenia</h2><ol><li>Usługodawca dokłada starań, aby Asystent działał zgodnie z ustaloną konfiguracją, ale nie gwarantuje, że każde połączenie zostanie obsłużone bezbłędnie ani że system zawsze prawidłowo zrozumie rozmówcę.</li><li>Usługodawca nie gwarantuje określonej liczby połączeń, klientów, rezerwacji ani przychodów warsztatu.</li><li>Usługodawca nie odpowiada za problemy wynikające z:<ul><li>nieprawidłowej konfiguracji lub nieaktualnych danych przekazanych przez warsztat;</li><li>nieprawidłowych ustawień lub niedostępności Google Calendar;</li><li>awarii sieci telekomunikacyjnej, Internetu lub usług zewnętrznych;</li><li>działań osób trzecich lub zdarzeń pozostających poza uzasadnioną kontrolą Usługodawcy;</li><li>błędnych informacji podanych przez rozmówcę;</li><li>braku weryfikacji rezerwacji przez warsztat.</li></ul></li><li>Postanowienia dotyczące odpowiedzialności nie wyłączają ani nie ograniczają odpowiedzialności w zakresie, w jakim byłoby to niedopuszczalne na mocy obowiązujących przepisów.</li><li>Warsztat pozostaje odpowiedzialny za faktyczną obsługę klienta, wykonanie naprawy, wycenę, diagnostykę oraz realizację uzgodnionych usług.</li></ol></section>
-<section class="par" id="p8"><h2><span>§ 8.</span> Dostępność i zakończenie usługi</h2><ol><li>Warsztat może zrezygnować z dalszego korzystania z usługi po zakończeniu testu, bez obowiązku wykupienia płatnego abonamentu.</li><li>W przypadku kontynuacji na warunkach płatnych zasady wypowiedzenia zostaną ustalone odrębnie.</li><li>Usługodawca może czasowo ograniczyć dostęp do usługi w razie awarii, konieczności konserwacji, zagrożenia bezpieczeństwa lub naruszenia uzgodnionych zasad korzystania.</li><li>Po zakończeniu współpracy Usługodawca wyłączy dostęp do usługi, a dane osobowe przetwarzane na zlecenie warsztatu zostaną zwrócone lub usunięte zgodnie z § 13, z uwzględnieniem obowiązków prawnych dotyczących ich przechowywania.</li></ol></section>
-<section class="par" id="p9"><h2><span>§ 9.</span> Dane osobowe — role stron</h2><ol><li>W odniesieniu do danych osobowych klientów warsztatu przetwarzanych za pośrednictwem Asystenta warsztat działa jako <strong>administrator danych</strong>, a Łukasz Depta jako <strong>podmiot przetwarzający</strong> w rozumieniu RODO.</li><li>Warsztat określa cele i podstawy prawne przetwarzania danych, a Usługodawca przetwarza dane w zakresie koniecznym do świadczenia usługi i zgodnie z udokumentowanymi instrukcjami warsztatu.</li><li>Każda ze stron odpowiada za wypełnianie obowiązków, które dotyczą jej zgodnie z RODO i innymi obowiązującymi przepisami.</li><li>W zakresie danych kontaktowych przetwarzanych przez Usługodawcę w jego własnych celach, np. do obsługi relacji umownej z warsztatem i rozliczeń, Usługodawca może działać jako odrębny administrator danych.</li></ol></section>
-<section class="par" id="p10"><h2><span>§ 10.</span> Zakres i cel powierzenia danych</h2><ol><li>Warsztat powierza Usługodawcy przetwarzanie danych osobowych w zakresie niezbędnym do uruchomienia i obsługi Asystenta telefonicznego.</li><li>Cele przetwarzania obejmują:<ul><li>obsługę połączeń telefonicznych;</li><li>rozpoznawanie i zapisywanie informacji przekazywanych przez rozmówców;</li><li>przygotowywanie podsumowań rozmów;</li><li>rezerwowanie i obsługę terminów wizyt w Google Calendar;</li><li>przekazywanie informacji warsztatowi;</li><li>diagnozowanie i rozwiązywanie problemów technicznych związanych z usługą.</li></ul></li><li>Kategorie danych mogą obejmować:<ul><li>imię i nazwisko klienta, jeśli zostanie podane;</li><li>numer telefonu i inne dane kontaktowe;</li><li>informacje o pojeździe, np. markę, model lub dane identyfikacyjne podane przez klienta;</li><li>opis problemu, zgłoszonej usterki lub potrzebnej usługi;</li><li>preferowany termin wizyty oraz informacje o rezerwacji;</li><li>treść rozmowy, transkrypcję lub nagranie, jeśli odpowiednie funkcje są włączone;</li><li>inne informacje podane dobrowolnie przez rozmówcę, o ile są objęte zakresem usługi.</li></ul></li><li>Usługa nie jest przeznaczona do celowego gromadzenia szczególnych kategorii danych osobowych, o których mowa w art. 9 RODO, ani danych dotyczących wyroków skazujących i naruszeń prawa, o których mowa w art. 10 RODO.</li><li>Strony ograniczają przetwarzanie do danych niezbędnych do realizacji celu obsługi połączeń i rezerwacji.</li></ol></section>
-<section class="par" id="p11"><h2><span>§ 11.</span> Obowiązki podmiotu przetwarzającego</h2><ol><li>Usługodawca zobowiązuje się:<ul><li>przetwarzać dane wyłącznie na udokumentowane polecenie warsztatu, chyba że obowiązek przetwarzania wynika z prawa;</li><li>zapewnić, aby osoby upoważnione do przetwarzania danych zobowiązały się do zachowania poufności;</li><li>stosować środki techniczne i organizacyjne odpowiednie do ryzyka;</li><li>w miarę możliwości pomagać warsztatowi w realizacji praw osób, których dane dotyczą;</li><li>w miarę możliwości wspierać warsztat w realizacji obowiązków związanych z bezpieczeństwem danych, zgłaszaniem naruszeń i oceną skutków dla ochrony danych;</li><li>udostępniać warsztatowi informacje niezbędne do wykazania spełnienia obowiązków wynikających z art. 28 RODO;</li><li>nie wykorzystywać danych klientów warsztatu do własnych celów marketingowych;</li><li>nie wykorzystywać danych ani treści rozmów powierzonych przez warsztat do trenowania własnych modeli AI, chyba że strony odrębnie uzgodnią to na piśmie, a przetwarzanie będzie zgodne z prawem.</li></ul></li><li>Usługodawca poinformuje warsztat, jeśli jego zdaniem instrukcja dotycząca przetwarzania danych narusza RODO lub inne przepisy o ochronie danych.</li><li>Usługodawca może odmówić wykonania instrukcji, której realizacja naruszałaby obowiązujące przepisy.</li></ol></section>
-<section class="par" id="p12"><h2><span>§ 12.</span> Dostawcy technologii i usługi zewnętrzne</h2><ol><li>W celu świadczenia usługi Usługodawca korzysta z następujących dostawców:<ul><li><strong>Vapi</strong> — platforma głosowa;</li><li><strong>Deepgram</strong> — rozpoznawanie mowy;</li><li><strong>OpenAI</strong> — model językowy;</li><li><strong>Microsoft Azure</strong> — synteza mowy;</li><li><strong>Twilio</strong> — numer telefoniczny i obsługa połączeń;</li><li><strong>Resend</strong> — dostawca poczty e-mail;</li><li><strong>Telegram</strong> — przekazywanie zgłoszeń, jeśli warsztat wybierze ten kanał.</li></ul></li><li>W zależności od funkcji uruchomionych w danym wdrożeniu dostawcy mogą przetwarzać dane niezbędne do obsługi połączeń, przetwarzania mowy, generowania odpowiedzi, przekazywania wiadomości lub realizacji innych funkcji usługi.</li><li>Usługodawca może korzystać z dalszych podmiotów przetwarzających w zakresie niezbędnym do realizacji usługi, zgodnie z art. 28 RODO.</li><li>Jeżeli w ramach usługi dane osobowe są przekazywane poza Europejski Obszar Gospodarczy, przekazanie odbywa się z zachowaniem wymagań rozdziału V RODO, w tym z zastosowaniem odpowiedniego mechanizmu prawnego, jeśli jest wymagany.</li><li>Warsztat przyjmuje do wiadomości, że korzystanie z usług zewnętrznych wiąże się z przetwarzaniem danych w ramach infrastruktury i funkcji tych dostawców.</li><li>Integracja z Google Calendar służy do sprawdzania dostępności terminów i zapisywania rezerwacji w kalendarzu warsztatu. Dane przekazywane do Google Calendar mogą obejmować informacje niezbędne do utworzenia i obsługi rezerwacji.</li></ol></section>
-<section class="par" id="p13"><h2><span>§ 13.</span> Bezpieczeństwo, przechowywanie i usuwanie danych</h2><ol><li>Usługodawca stosuje środki bezpieczeństwa odpowiednie do charakteru i zakresu przetwarzanych danych, uwzględniając ryzyko naruszenia praw i wolności osób fizycznych.</li><li>Środki bezpieczeństwa mogą obejmować kontrolę dostępu, ograniczenie uprawnień oraz zabezpieczenia transmisji, kont i integracji.</li><li>Dane osobowe są przetwarzane w zakresie niezbędnym do świadczenia usługi i zgodnie z instrukcjami warsztatu oraz obowiązującymi przepisami.</li><li>Po zakończeniu świadczenia usługi Usługodawca, według decyzji warsztatu, usuwa lub zwraca dane osobowe oraz usuwa istniejące kopie, chyba że prawo nakazuje ich dalsze przechowywanie.</li><li>O ile nie istnieje prawny obowiązek dalszego przechowywania, Usługodawca podejmuje działania w celu usunięcia lub zwrotu danych w terminie 14 dni od zakończenia współpracy albo otrzymania odpowiedniego polecenia warsztatu.</li><li>Usuwanie danych z kopii zapasowych i systemów dostawców może podlegać ich procesom technicznym oraz obowiązującym umowom.</li><li>Wpisy rezerwacji w Google Calendar mogą pozostać w kalendarzu warsztatu po zakończeniu usługi. Warsztat odpowiada za ich dalsze przechowywanie i usuwanie jako administrator danych. Usługodawca usuwa dane, do których ma dostęp w ramach usługi, zgodnie z instrukcjami warsztatu i możliwościami technicznymi integracji.</li></ol></section>
-<section class="par" id="p14"><h2><span>§ 14.</span> Naruszenia ochrony danych</h2><ol><li>Usługodawca poinformuje warsztat o stwierdzonym naruszeniu ochrony danych osobowych bez zbędnej zwłoki po jego wykryciu.</li><li>W miarę dostępnych informacji zgłoszenie będzie obejmować charakter naruszenia, możliwe konsekwencje oraz podjęte lub proponowane środki zaradcze.</li><li>Strony współpracują przy ustalaniu okoliczności naruszenia i realizacji obowiązków wynikających z RODO.</li><li>Usługodawca zobowiązuje się przekazać informację o naruszeniu w miarę możliwości w ciągu 48 godzin od jego stwierdzenia. Termin ten stanowi uzgodniony cel umowny i nie zastępuje obowiązku działania bez zbędnej zwłoki.</li></ol></section>
-<section class="par" id="p15"><h2><span>§ 15.</span> Obowiązki warsztatu jako administratora</h2><ol><li>Warsztat odpowiada w szczególności za:<ul><li>ustalenie właściwej podstawy prawnej przetwarzania danych;</li><li>realizację obowiązków informacyjnych wobec osób dzwoniących;</li><li>poinformowanie rozmówców o działaniu Asystenta AI i zasadach przetwarzania danych;</li><li>ustalenie, czy rozmowy będą nagrywane, oraz zapewnienie zgodności tej funkcji z prawem;</li><li>określenie zasad przechowywania danych;</li><li>rozpatrywanie żądań osób, których dane dotyczą;</li><li>prawidłową konfigurację i kontrolę dostępu do Google Calendar.</li></ul></li><li>Jeżeli w danym wdrożeniu włączone jest nagrywanie rozmów, warsztat powinien przed uruchomieniem usługi zweryfikować podstawę prawną, obowiązki informacyjne i zasady dostępu do nagrań.</li><li>Warsztat przekazuje Usługodawcy instrukcje dotyczące zakresu danych, zasad ich przetwarzania i realizacji praw osób, których dane dotyczą.</li><li>Usługodawca może przekazać warsztatowi informacje techniczne potrzebne do przygotowania klauzuli informacyjnej, ale nie zastępuje to obowiązków warsztatu jako administratora danych.</li></ol></section>
-<section class="par" id="p16"><h2><span>§ 16.</span> Poufność</h2><ol><li>Strony zobowiązują się zachować poufność informacji technicznych, handlowych i organizacyjnych uzyskanych w związku ze współpracą, z wyjątkiem informacji publicznie dostępnych lub takich, których ujawnienia wymagają przepisy prawa.</li><li>Usługodawca zobowiązuje się zapewnić poufność danych osobowych przetwarzanych w imieniu warsztatu.</li><li>Obowiązek poufności pozostaje w mocy również po zakończeniu współpracy.</li></ol></section>
-<section class="par" id="p17"><h2><span>§ 17.</span> Postanowienia końcowe</h2><ol><li>Regulamin określa zasady bezpłatnego testowania Asystenta oraz warunki powierzenia przetwarzania danych osobowych w zakresie opisanym w dokumencie.</li><li>Zmiany zakresu usługi, integracji, zasad rezerwowania wizyt lub warunków płatnej kontynuacji mogą wymagać dodatkowych uzgodnień między stronami.</li><li>W sprawach nieuregulowanych zastosowanie mają właściwe przepisy prawa polskiego i prawa Unii Europejskiej, w szczególności RODO.</li><li>Jeżeli którekolwiek postanowienie okaże się nieważne lub niewykonalne, nie wpływa to automatycznie na ważność pozostałych postanowień.</li><li>Regulamin nie wyłącza ani nie ogranicza praw, których wyłączenie lub ograniczenie byłoby niedopuszczalne na mocy bezwzględnie obowiązujących przepisów.</li></ol></section>
-<section class="par" id="p18"><h2><span>§ 18.</span> Akceptacja regulaminu i powierzenia danych</h2><ol><li>Przed aktywacją usługi warsztat otrzymuje możliwość zapoznania się z regulaminem oraz warunkami powierzenia przetwarzania danych.</li><li>Akceptacja może nastąpić w formie dokumentowej, np. poprzez wiadomość e-mail lub inną wiadomość, w której warsztat jednoznacznie potwierdzi zgodę na warunki dokumentu.</li><li>Dla celów dowodowych Usługodawca może poprosić warsztat o przesłanie wiadomości o treści: <strong>„AKCEPTUJĘ REGULAMIN I UMOWĘ POWIERZENIA PRZETWARZANIA DANYCH”</strong>.</li><li>Przed aktywacją warsztat i Usługodawca uzgadniają konfigurację Asystenta, integrację z Google Calendar oraz zasady obsługi rezerwacji.</li><li>Regulamin i umowa powierzenia nie zastępują obowiązków informacyjnych wobec klientów warsztatu ani innych dokumentów wymaganych w konkretnym wdrożeniu.</li></ol></section>
-
-    <div class="back"><a class="btn" href="index.html">← Wróć na stronę główną</a></div>
-</div>
-  </div>
 </main>
 
 <footer>
-  <div class="wrap wide foot">
-    <div>
-      <a class="logo" href="index.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6a1 1 0 0 0-1 .3l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .3-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg></i>Halo Warsztat</a>
-      <p>Asystent AI do obsługi telefonów w warsztatach samochodowych.</p>
+  <div class="wrap">
+    <div class="frow">
+      <div><b>HALO WARSZTAT</b>Asystent AI dla warsztatów samochodowych.</div>
+      <a href="https://claude.ai/artifact/CvdSMEMqVuN3cwCRDAPCRM">Wróć na stronę główną</a>
     </div>
-    <div class="col">
-      <strong>Kontakt</strong><br>
-      <a href="mailto:lukaszdepta09@icloud.com">lukaszdepta09@icloud.com</a><br>
-      <a href="https://wa.me/48456775689">+48 456 775 689</a>
-    </div>
-    <div class="col">
-      <a href="regulamin.html">Regulamin darmowego testu i umowa powierzenia danych (wersja 2.2)</a><br>
-      <a href="regulamin.html#p1">Informacje o administratorze danych</a>
-    </div>
+    <div class="copy">© 2026 Halo Warsztat. Wszelkie prawa zastrzeżone.</div>
   </div>
 </footer>
-<div class="accept"><a href="https://wa.me/48456775689?text=AKCEPTUJ%C4%98%20REGULAMIN%20I%20UMOW%C4%98%20POWIERZENIA%20PRZETWARZANIA%20DANYCH" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .6l-.4.600c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.200 2.600 1.600 3 1.800.4.200.6.100.8-.1l.9-1.100c.2-.3.500-.2.800-.1l1.900.9c.3.200.5.300.6.400.1.200.1.800-.1 1.400z"/></svg>Akceptuję regulamin i umowę powierzenia przetwarzania danych</a></div>
 </body>
 </html>
