@@ -147,6 +147,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .contact p b{color:#fff;font-size:19px}
 @media (max-width:860px){.steps.three{grid-template-columns:1fr}}
 @media (min-width:861px){.steps.three{grid-template-columns:repeat(3,1fr)}.steps.three li{padding-bottom:30px}}
+.note-count{color:#a9bdd4;font-size:15px;line-height:1.55;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -167,6 +168,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
 <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
 </svg>
 
 <header class="top">
@@ -246,15 +248,16 @@ footer a:hover{color:#fff;text-decoration:underline}
         <span class="ico"><svg aria-hidden="true"><use href="#i-cash"/></svg></span><div class="sum">300 zł<small>netto / miesiąc + VAT</small></div>
         <p>W cenie otrzymujesz:</p>
         <ul class="incl">
-          <li>200 minut rozmów z asystentem AI miesięcznie.</li>
+          <li>Do 50 zgłoszeń miesięcznie.</li>
           <li>Odbieranie przekierowanych, nieodebranych połączeń.</li>
           <li>Zbieranie informacji o kliencie, samochodzie i problemie.</li>
           <li>Powiadomienia SMS ze zgłoszeniami.</li>
           <li>Obsługę podstawowych pytań klientów.</li>
         </ul>
+        <p class="note-count">Zgłoszenie liczy się w momencie wysłania SMS-a z podsumowaniem rozmowy do warsztatu. Połączenia, które nie zakończą się wysłaniem zgłoszenia SMS-em, nie pomniejszają limitu.</p>
       </div>
       <div class="terms">
-        <div><span class="ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Dodatkowe minuty</h3><p>Po wykorzystaniu 200 minut każda kolejna minuta kosztuje 1,50 zł netto + VAT.</p></div>
+        <div><span class="ico"><svg aria-hidden="true"><use href="#i-plus"/></svg></span><h3>Dodatkowe zgłoszenia</h3><p>Po wykorzystaniu 50 zgłoszeń każde kolejne kosztuje 5 zł netto + VAT.</p></div>
         <div><span class="ico"><svg aria-hidden="true"><use href="#i-cardoff"/></svg></span><h3>Płatność</h3><p>Rozliczenie odbywa się co miesiąc za pośrednictwem Useme. Nie ma automatycznego pobierania pieniędzy ani automatycznego odnawiania płatności.</p></div>
         <div><span class="ico"><svg aria-hidden="true"><use href="#i-undo"/></svg></span><h3>Gwarancja pierwszego miesiąca</h3><p>Jeśli w pierwszym miesiącu korzystania uznasz, że Halo Warsztat nie spełnia Twoich oczekiwań, możesz skorzystać z gwarancji zwrotu całej wpłaconej kwoty. Szczegółowe warunki znajdziesz w regulaminie.</p></div>
       </div>
@@ -302,7 +305,6 @@ footer a:hover{color:#fff;text-decoration:underline}
     <div class="copy">© 2026 Halo Warsztat. Wszelkie prawa zastrzeżone.</div>
   </div>
 </footer>
-
 
 </body>
 </html>
